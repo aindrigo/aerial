@@ -18,6 +18,8 @@ end
 
 function SWEP:ThinkAttack(id, key)
     local ply = self:GetOwner()
+    if not IsValid(ply) then return end
+
     local data = self:GetAttackTable(id)
 
     local attackType = data.AttackType or aerial.enums.ATTACK_TYPE_BULLET

@@ -53,11 +53,12 @@ function SWEP:GetLastAttackTable()
 end
 
 function SWEP:GetOwnerSpeed(min, max)
-    local ply = self:GetOwner()
+    local ent = self:GetOwner()
+    if not IsValid(ent) then return 0 end
 
     min = min or 0
     max = max or 1
 
-    local vel = ply:GetVelocity()
-    return math.Clamp(vel:Length2D() / ply:GetRunSpeed(), min, max)
+    local vel = ent:GetVelocity()
+    return math.Clamp(vel:Length2D() / ent:GetRunSpeed(), min, max)
 end

@@ -19,12 +19,12 @@ function SWEP:FireHook(name, ...)
 
     local hookFunction = self.Hooks[name]
     if not isfunction(hookFunction) then
-        return hook.Run("Aerial_" .. name, self, ...)
+        return hook.Run("Aerial_Weapon_" .. name, self, ...)
     end
 
     local value = hookFunction(self, ...)
     if value == nil then
-        return hook.Run("Aerial_" .. name, self, ...)
+        return hook.Run("Aerial_Weapon_" .. name, self, ...)
     end
 
     return value
