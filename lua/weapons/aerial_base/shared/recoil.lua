@@ -30,15 +30,17 @@ function SWEP:AttackCalculateRecoil(id, data, attackData)
     end
 
     local recoilData = data.Recoil or {}
-
     local x, y = recoilData:Function(self:GetShotFrac(data))
 
-    return Vector(y * recoilData.MultiplierY, 0, x * recoilData.MultiplierX)
+    local recoil = Vector(y * recoilData.MultiplierY, 0, x * recoilData.MultiplierX)
+    return recoil
 end
 
 
 --- @param attackData? table
 function SWEP:AttackGetSpreadModifier(id, data, attackData)
+    attackData = attackData or {}
+
     local v = self:FireHook("AttackGetSpreadModifier", id, data, attackData)
     if isnumber(v) then return v end
 
@@ -65,9 +67,8 @@ function SWEP:AttackGetSpreadModifier(id, data, attackData)
 
     mod = mod + (self:GetOwnerSpeed() * spreadData.VelocityMult)
 
-    local hook = self:FireHook("AttackGetSpreadModifierAdditive", id, attackData)
-    if isnumber(hook) then
-        mod = mod * hook
+    if attackData and isnumber(attackData.SpreadModifier) then
+        mod = mod * attackData.SpreadModifier
     end
 
     return mod
