@@ -33,6 +33,9 @@ function SWEP:DrawWorldModel(flags)
     end
 
     local data = self.WMSettings
+    if data.NoDraw then
+        return
+    end
 
     local wm = self.m_eWorldModel
     if not IsValid(wm) then
