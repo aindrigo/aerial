@@ -24,8 +24,7 @@ function SWEP:DrawDeveloperHUD()
     surface.SetTextColor(color_white)
     surface.SetTextPos(48, y)
     surface.SetFont("aerial24")
-    surface.DrawText("Version " ..
-        tostring(aerial.version[1]) .. "." .. tostring(aerial.version[2]) .. "." .. tostring(aerial.version[3]))
+    surface.DrawText("Version " .. aerial.version)
 
     y = y + 24
     surface.SetTextPos(48, y)

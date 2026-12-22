@@ -54,7 +54,7 @@ function SWEP:SecondaryAttack()
 end
 
 function SWEP:CanAttack(id)
-    if self:FireHook("CanAttack", id) == false then return false end
+    if self:FireHook("CanAttack", id) == false or self:GetLowered() then return false end
 
     local ct = CurTime()
     return ct >= self:GetNextAttack(id) and ct >= self:GetReloadTime() and ct >= self:GetFireModeTime()

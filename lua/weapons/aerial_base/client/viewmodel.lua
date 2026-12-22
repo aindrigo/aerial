@@ -20,6 +20,9 @@ function SWEP:GetViewModelPosition(eyePos, eyeAng)
     local moveSpeed = self:GetOwnerSpeed()
 
     -- Calculations
+    if not self.IsAlwaysRaised then
+        self:VMLower(ct, ft, matrix)
+    end
     self:VMAim(ct, ft, matrix)
     self:VMViewSway(ct, ft, muzzleAttachment, matrix)
     -- self:VMRecoil(ct, ft, muzzleAttachment, matrix)
@@ -58,6 +61,40 @@ function SWEP:GetViewModelPosition(eyePos, eyeAng)
     return eyePos, eyeAng
 end
 
+function SWEP:VMLower(ct, ft, matrix)
+    local offset = self.LoweredOffset
+    if not istable(offset) then return end
+
+    local targetPos, targetAng = vector_origin, angle_zero
+    if self:GetLowered() then
+        if isvector(offset.Position) then
+            targetPos = offset.Position
+        end
+
+        if isangle(offset.Angles) then
+            targetAng = offset.Angles
+        end
+    end
+
+    local p, a = self.m_vLowerPosition, self.m_aLowerAngles
+    if not isvector(p) then p = targetPos end
+    if not isangle(a) then a = targetAng end
+
+    if p ~= targetPos then
+        p = aerial.math.Lerp(ft * 8, p, targetPos)
+    end
+
+    if a ~= targetAng then
+        a = aerial.math.Lerp(ft * 8, a, targetAng)
+    end
+
+    self.m_vLowerPosition = p
+    self.m_aLowerAngles = a
+
+    matrix:Translate(p)
+    matrix:Rotate(a)
+
+end
 function SWEP:VMViewBob(ct, ft, moveSpeed, muzzle, matrix)
     local bobTable = self.Bob or {}
 

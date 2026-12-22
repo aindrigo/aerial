@@ -27,12 +27,12 @@ function SWEP:WMDrawElement(index, elementData, wm, flags)
 end
 
 function SWEP:DrawWorldModel(flags)
-    if not istable(self.WM) then
+    if not istable(self.WMSettings) then
         self:DrawModel(flags)
         return
     end
 
-    local data = self.WM
+    local data = self.WMSettings
 
     local wm = self.m_eWorldModel
     if not IsValid(wm) then

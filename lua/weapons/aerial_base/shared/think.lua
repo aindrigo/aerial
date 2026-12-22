@@ -5,6 +5,7 @@ function SWEP:Think()
     self:ThinkAttacks()
     self:ThinkAim()
     self:ThinkReload()
+    self:ThinkLowering()
     self:ThinkCustomRecoilEffects()
     self:ThinkFireMode()
     self:ThinkFlags()
@@ -130,6 +131,34 @@ function SWEP:ThinkReload()
 
     if CLIENT and (IsFirstTimePredicted() or game.SinglePlayer()) then
         self.m_fLastReloadTime = diff
+    end
+
+end
+
+function SWEP:ThinkLowering()
+    local lowered = self:GetLowered()
+    if self.IsAlwaysRaised then
+        if lowered then self:SetLowered(false) end
+        return
+    end
+
+    local ct = CurTime()
+    local time = self:GetLowerTime()
+
+    local owner = self:GetOwner()
+    local held = owner:KeyDown(IN_RELOAD)
+
+    if time > 0 and ct >= time then
+        self:SetLowered(not lowered)
+        self:OnLowerStateChanged(not lowered, old)
+        self:SetLowerTime(-1)
+        return
+    end
+
+    if not held and time != 0 then
+        self:SetLowerTime(0)
+    elseif held and time == 0 then
+        self:SetLowerTime(ct + 1)
     end
 
 end

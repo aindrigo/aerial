@@ -1,4 +1,6 @@
 function SWEP:CanAim()
+    if self:GetLowered() then return false end
+
     if istable(self.Aim) and self.Aim.Enabled == false then
         return false
     end

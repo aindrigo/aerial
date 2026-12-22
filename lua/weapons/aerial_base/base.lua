@@ -79,7 +79,7 @@ SWEP.WMSettings = {}
 
 function SWEP:Reset()
     self:FireHook("Reset")
-    self:SetHoldType(self.HoldType or "revolver")
+    self:SetHoldType(self:GetDesiredHoldType())
 
     self:SetIdleTime(0)
     self:SetReloadTime(0)
@@ -130,12 +130,26 @@ function SWEP:Initialize()
     self:SetLastAttackName("Primary")
 end
 
+local smallHoldTypes = {
+    ["pistol"] = true,
+    ["revolver"] = true,
+    ["knife"] = true
+}
+
 function SWEP:Deploy()
     self:FireHook("Deploy")
     self:Reset()
 
-    if self.DeploySound then
+    if self.DeploySound ~= nil and self.DeploySound ~= false then
         self:EmitSound(self.DeploySound)
+    elseif self.DeploySound == nil then
+        local holdType = self.HoldType
+
+        if smallHoldTypes[holdType] then
+            self:EmitSound("Aerial.DeploySmall")
+        else
+            self:EmitSound("Aerial.DeployNormal")
+        end
     end
 
     self:PlayAnimation(self.DeployAnimation or ACT_VM_DRAW)
@@ -151,7 +165,7 @@ function SWEP:Holster()
 end
 
 function SWEP:OnReloaded()
-    self:SetHoldType(self.HoldType)
+    self:SetHoldType(self:GetDesiredHoldType())
 
     local attachments = aerial.Attachments.Data[self:EntIndex()]
     if istable(attachments) then
@@ -224,6 +238,7 @@ function SWEP:SetupDataTables()
     self:NetworkVar("Float", "FireModeTime")                -- Used to delay attacks/reload after setting firemode
     self:NetworkVar("Float", "CurrentAttackTime")           -- Used for delayed/automatic attacks
     self:NetworkVar("Float", "ChargeTime")
+    self:NetworkVar("Float", "LowerTime")
     self:NetworkVar("Int", "PrimaryFireMode")               -- Firemode for primary
     self:NetworkVar("Int", "SecondaryFireMode")             -- Firemode for secondary
     self:NetworkVar("Int", "CustomRecoilMode")              -- Recoil mode, see aerial.enums.CUSTOM_RECOIL_MODE
@@ -236,6 +251,7 @@ function SWEP:SetupDataTables()
     self:NetworkVar("Bool", "Aiming")                       -- Aiming state
     self:NetworkVar("Bool", "Reloading")                    -- To check if reloading or not
     self:NetworkVar("Bool", "ReloadFinished")               -- To check if reload has finished, used in bullet by bullet reload
+    self:NetworkVar("Bool", "Lowered")
     self:NetworkVar("Vector", "CustomRecoilPosition")       -- Custom recoil values, used for firing when aiming downsights
     self:NetworkVar("Vector", "CustomRecoilTargetPosition") -- Self-explanatory
     self:NetworkVar("Angle", "CustomRecoilAngles")          -- Self-explanatory

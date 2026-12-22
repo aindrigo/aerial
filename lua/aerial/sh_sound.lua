@@ -1,6 +1,14 @@
 aerial.sound = aerial.sound or {}
 
 function aerial.sound.DefineHandlingSound(name, path)
+    if isstring(path) then
+        util.PrecacheSound(path)
+    elseif istable(path) then
+        for _, p in ipairs(path) do
+            util.PrecacheSound(p)
+        end
+    end
+
     sound.Add({
         name = name,
         sound = path,
@@ -41,3 +49,24 @@ aerial.sound.DefineHandlingSound("Aerial.AimIn", {
 })
 
 aerial.sound.DefineHandlingSound("Aerial.AimOut", "weapons/ins2/uni/uni_ads_out_01.wav")
+
+aerial.sound.DefineHandlingSound("Aerial.DeploySmall", {
+    "weapons/ins2/uni/uni_pistol_draw_01.wav",
+    "weapons/ins2/uni/uni_pistol_draw_02.wav",
+    "weapons/ins2/uni/uni_pistol_draw_03.wav",
+})
+
+aerial.sound.DefineHandlingSound("Aerial.DeployNormal", {
+    "weapons/ins2/uni/uni_weapon_draw_01.wav",
+    "weapons/ins2/uni/uni_weapon_draw_02.wav",
+    "weapons/ins2/uni/uni_weapon_draw_03.wav",
+})
+
+aerial.sound.DefineHandlingSound("Aerial.Raise", {
+    "weapons/ins2/uni/uni_lean_in_01.wav",
+    "weapons/ins2/uni/uni_lean_in_02.wav",
+    "weapons/ins2/uni/uni_lean_in_03.wav",
+    "weapons/ins2/uni/uni_lean_in_04.wav",
+})
+
+aerial.sound.DefineHandlingSound("Aerial.Lower", "weapons/ins2/uni/uni_weapon_holster.wav")
