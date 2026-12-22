@@ -8,12 +8,18 @@ local flashes = {
 
 function SWEP:AttackEffectMuzzleFlash(id, attackData)
     if self:FireHook("AttackEffectMuzzleFlash", id, attackData) then return end
-    if (CLIENT and game.SinglePlayer() or IsFirstTimePredicted()) then
+    if CLIENT and (game.SinglePlayer() or IsFirstTimePredicted()) then
         local data = self:GetAttackTable(id)
         local vm = self:VM()
 
-        local ply = attackData.Attacker
-        local muzzle = vm:LookupAttachment(
+        local ent = self
+        local muzzle
+        local attacker = attackData.Attacker
+        if IsValid(attacker) and attacker:IsPlayer() and attacker:GetViewEntity() == LocalPlayer() then
+            ent = vm
+        end
+
+        muzzle = ent:LookupAttachment(
             data.MuzzleAttachment or self.MuzzleAttachment or "muzzle"
         )
 
@@ -33,7 +39,7 @@ function SWEP:AttackEffectMuzzleFlash(id, attackData)
             ParticleEffectAttach(
                 flashEffect,
                 PATTACH_POINT_FOLLOW,
-                vm,
+                ent,
                 muzzle
             )
         end
@@ -44,7 +50,7 @@ function SWEP:AttackEffectMuzzleFlash(id, attackData)
 
             local color = data.MuzzleFlashColor or Color(201, 165, 112)
 
-            light.pos = ply:GetShootPos()
+            light.pos = attacker:GetShootPos()
             light.r = color.r
             light.g = color.g
             light.b = color.b

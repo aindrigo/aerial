@@ -66,11 +66,17 @@ concommand.Add("aerial_debug_list_animations", function(ply)
     end
 end)
 
-concommand.Add("aerial_debug_list_attachments", function(ply)
+concommand.Add("aerial_debug_list_vm_attachments", function(ply)
     local vm = ply:GetViewModel()
     if not IsValid(vm) then return end
 
     for _, data in ipairs(vm:GetAttachments()) do
+        print(data.id, data.name)
+    end
+end)
+
+concommand.Add("aerial_debug_list_wm_attachments", function(ply)
+    for _, data in ipairs(ply:GetActiveWeapon():GetAttachments()) do
         print(data.id, data.name)
     end
 end)
