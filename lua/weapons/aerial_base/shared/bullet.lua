@@ -176,8 +176,8 @@ function SWEP:AttackBulletEffects(id, attackData)
 
     local data = self:GetAttackTable(id)
 
-    local ply = attackData.Attacker
-    ply:SetAnimation(PLAYER_ATTACK1)
+    local attacker = attackData.Attacker
+    attacker:SetAnimation(PLAYER_ATTACK1)
 
     if isstring(data.SoundLooping) then
         self:_AttackStartLoopingSound(id)

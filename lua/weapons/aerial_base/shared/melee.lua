@@ -87,9 +87,6 @@ end
 
 function SWEP:AttackMeleePreEffects(id)
     if self:FireHook("AttackMeleePreEffects", id, attackData) then return end
-    local ply = self:GetOwner()
-
-    ply:SetAnimation(PLAYER_ATTACK1)
     local data = self:GetAttackTable(id)
 
     if isstring(data.StartSound) then
@@ -106,6 +103,9 @@ end
 
 function SWEP:AttackMeleeEffects(id, attackData)
     if self:FireHook("AttackMeleeEffects", id, attackData) then return end
+
+    local owner = self:GetOwner()
+    owner:SetAnimation(PLAYER_ATTACK1)
 
     local data = self:GetAttackTable(id)
     local hitWorld = false
