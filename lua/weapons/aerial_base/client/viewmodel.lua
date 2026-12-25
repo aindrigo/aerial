@@ -26,7 +26,7 @@ function SWEP:GetViewModelPosition(eyePos, eyeAng)
     self:VMAim(ct, ft, matrix)
     self:VMViewSway(ct, ft, muzzleAttachment, matrix)
     -- self:VMRecoil(ct, ft, muzzleAttachment, matrix)
-    self:VMCustomRecoilEffects(ct, ft, muzzleAttachment, matrix)
+    self:VMRecoil(ct, ft, muzzleAttachment, matrix)
     self:VMViewBob(ct, ft, moveSpeed, muzzleAttachment, matrix)
 
     -- Offset
@@ -257,9 +257,9 @@ function SWEP:VMAim(ct, ft, matrix)
     matrix:Translate(math.QuadraticBezier(self.m_fAimFraction, Vector(), aimData.MiddlePosition, position))
 end
 
-function SWEP:VMCustomRecoilEffects(ct, ft, muzzle, matrix)
-    local currentPosition = self:GetCustomRecoilPosition()
-    local currentAngles = self:GetCustomRecoilAngles()
+function SWEP:VMRecoil(ct, ft, muzzle, matrix)
+    local currentPosition = self:GetRecoilFXPosition()
+    local currentAngles = self:GetRecoilFXAngles()
 
     local smoothPosition = self.m_vCurrentRecoilPosition
     local smoothAngles = self.m_aCurrentRecoilAngles

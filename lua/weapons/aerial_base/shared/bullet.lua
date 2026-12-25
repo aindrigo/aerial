@@ -100,9 +100,7 @@ function SWEP:AttackBulletPerform(id, attackData)
     attackData.DamageType = attackData.DamageType or data.DamageType or DMG_BULLET
     attackData.Traces = {}
 
-    -- attackData.Recoil = self:AttackCalculateRecoil(id, data, attackData)
-    attackData.Recoil = Vector(0, 0, 0)
-
+    attackData.Recoil = self:AttackCalculateRecoil(id, data, attackData)
     self:SetShot(self:GetShot() + 1)
     self:SetLastShootTime(CurTime()) -- HACK
 
@@ -198,29 +196,44 @@ function SWEP:AttackBulletEffects(id, attackData)
         shootAnimation = data.LastShootAnimation
     end
 
-    local customRecoil = data.CustomRecoilEffects or {}
-    if (self:GetAiming() and not data.ShootAnimationAiming) or customRecoil.Always then
-        if customRecoil.UseShootAnimation or customRecoil.Disabled then
+    if CLIENT and attacker == GetViewEntity() then
+        local forceX = data.Recoil.ForceX or 1
+        local forceZ = data.Recoil.ForceZ or 1
+
+        local eyeAng = attacker:EyeAngles()
+        eyeAng.p = eyeAng.p + math.abs(attackData.Recoil.z) * -0.3 * forceZ
+        eyeAng.y = eyeAng.y + attackData.Recoil.x * 0.3 * forceX
+
+        attacker:SetEyeAngles(eyeAng)
+        --- dirty stinky hack
+        self.m_aLastEyeAng = attacker:EyeAngles()
+
+    end
+    local recoilEffects = data.Recoil.Effects or {}
+    if (self:GetAiming() and not data.ShootAnimationAiming) or recoilEffects.Always then
+        if recoilEffects.UseShootAnimation or recoilEffects.Disabled then
             self:PlayAnimation(shootAnimation)
             self:QueueIdle()
         end
 
-        if not customRecoil.Disabled then
-            local force = customRecoil.Force
+        if not recoilEffects.Disabled then
+            local force = recoilEffects.Force
             if not force then
                 force = (attackData.Damage * (attackData.ShotCount or 1)) / 12
             end
 
+            force = force + math.abs(attackData.Recoil.z * 0.2)
+
             local yaw = attackData.Recoil.x * 0.2
-            if isnumber(customRecoil.YawMultiplier) then
-                yaw = yaw * customRecoil.YawMultiplier
+            if isnumber(recoilEffects.YawMultiplier) then
+                yaw = yaw * recoilEffects.YawMultiplier
             end
 
             local pitch = -force
 
-            self:SetCustomRecoilMode(aerial.enums.CUSTOM_RECOIL_MODE_KICKBACK)
-            self:SetCustomRecoilTargetPosition(Vector(pitch, 0, 0))
-            self:SetCustomRecoilTargetAngles(Angle(pitch, yaw, 0))
+            self:SetRecoilFXMode(aerial.enums.CUSTOM_RECOIL_MODE_KICKBACK)
+            self:SetRecoilFXTargetPosition(Vector(0, 0, -pitch * 0.4))
+            self:SetRecoilFXTargetAngles(Angle(pitch, yaw, 0))
         end
     else
         self:PlayAnimation(shootAnimation)

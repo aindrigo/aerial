@@ -84,7 +84,7 @@ function SWEP:Reset()
     self:SetIdleTime(0)
     self:SetReloadTime(0)
     self:SetFireModeTime(0)
-    self:SetCustomRecoilMode(aerial.enums.CUSTOM_RECOIL_MODE_COMPENSATING)
+    self:SetRecoilFXMode(aerial.enums.CUSTOM_RECOIL_MODE_COMPENSATING)
     self:SetAiming(false)
     self:SetReloading(false)
     self:SetReloadFinished(false)
@@ -101,10 +101,10 @@ function SWEP:Reset()
     local zeroVec = Vector()
     local zeroAng = Angle()
     self:SetShot(0)
-    self:SetCustomRecoilPosition(zeroVec)
-    self:SetCustomRecoilAngles(zeroAng)
-    self:SetCustomRecoilTargetPosition(zeroVec)
-    self:SetCustomRecoilTargetAngles(zeroAng)
+    self:SetRecoilFXPosition(zeroVec)
+    self:SetRecoilFXAngles(zeroAng)
+    self:SetRecoilFXTargetPosition(zeroVec)
+    self:SetRecoilFXTargetAngles(zeroAng)
 
     if CLIENT then
         self:ResetMuzzleAttachment()
@@ -241,7 +241,7 @@ function SWEP:SetupDataTables()
     self:NetworkVar("Float", "LowerTime")
     self:NetworkVar("Int", "PrimaryFireMode")               -- Firemode for primary
     self:NetworkVar("Int", "SecondaryFireMode")             -- Firemode for secondary
-    self:NetworkVar("Int", "CustomRecoilMode")              -- Recoil mode, see aerial.enums.CUSTOM_RECOIL_MODE
+    self:NetworkVar("Int", "RecoilFXMode")              -- Recoil mode, see aerial.enums.CUSTOM_RECOIL_MODE
     self:NetworkVar("Int", "Shot")
     self:NetworkVar("Int", "BurstFireCount")
     self:NetworkVar("Int", "ChargeState")
@@ -252,10 +252,10 @@ function SWEP:SetupDataTables()
     self:NetworkVar("Bool", "Reloading")                    -- To check if reloading or not
     self:NetworkVar("Bool", "ReloadFinished")               -- To check if reload has finished, used in bullet by bullet reload
     self:NetworkVar("Bool", "Lowered")
-    self:NetworkVar("Vector", "CustomRecoilPosition")       -- Custom recoil values, used for firing when aiming downsights
-    self:NetworkVar("Vector", "CustomRecoilTargetPosition") -- Self-explanatory
-    self:NetworkVar("Angle", "CustomRecoilAngles")          -- Self-explanatory
-    self:NetworkVar("Angle", "CustomRecoilTargetAngles")    -- Self-explanatory
+    self:NetworkVar("Vector", "RecoilFXPosition")       -- Custom recoil values, used for firing when aiming downsights
+    self:NetworkVar("Vector", "RecoilFXTargetPosition") -- Self-explanatory
+    self:NetworkVar("Angle", "RecoilFXAngles")          -- Self-explanatory
+    self:NetworkVar("Angle", "RecoilFXTargetAngles")    -- Self-explanatory
 
     --[[
     for id, data in pairs(self:GetAttackTables()) do

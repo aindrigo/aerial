@@ -6,7 +6,7 @@ function SWEP:Think()
     self:ThinkAim()
     self:ThinkReload()
     self:ThinkLowering()
-    self:ThinkCustomRecoilEffects()
+    self:ThinkRecoilFXEffects()
     self:ThinkFireMode()
     self:ThinkFlags()
 end
@@ -262,16 +262,16 @@ function SWEP:ThinkFlags()
 end
 
 
-function SWEP:ThinkCustomRecoilEffects()
+function SWEP:ThinkRecoilFXEffects()
     local ft = FrameTime()
 
-    local targetPosition = self:GetCustomRecoilTargetPosition()
-    local targetAngles = self:GetCustomRecoilTargetAngles()
+    local targetPosition = self:GetRecoilFXTargetPosition()
+    local targetAngles = self:GetRecoilFXTargetAngles()
 
-    local currentPosition = self:GetCustomRecoilPosition()
-    local currentAngles = self:GetCustomRecoilAngles()
+    local currentPosition = self:GetRecoilFXPosition()
+    local currentAngles = self:GetRecoilFXAngles()
 
-    local mode = self:GetCustomRecoilMode()
+    local mode = self:GetRecoilFXMode()
 
     if currentPosition == targetPosition and currentAngles == targetAngles then
         if mode == aerial.enums.CUSTOM_RECOIL_MODE_COMPENSATING then
@@ -282,17 +282,17 @@ function SWEP:ThinkCustomRecoilEffects()
         targetPosition = Vector()
         targetAngles = Angle()
 
-        self:SetCustomRecoilMode(mode)
-        self:SetCustomRecoilTargetPosition(targetPosition)
-        self:SetCustomRecoilTargetAngles(targetAngles)
+        self:SetRecoilFXMode(mode)
+        self:SetRecoilFXTargetPosition(targetPosition)
+        self:SetRecoilFXTargetAngles(targetAngles)
     end
 
-    local speed = mode == aerial.enums.CUSTOM_RECOIL_MODE_COMPENSATING and 8 or 48
+    local speed = mode == aerial.enums.CUSTOM_RECOIL_MODE_COMPENSATING and 8 or 64
 
     speed = ft * speed
     currentPosition = aerial.math.Lerp(speed, currentPosition, targetPosition)
     currentAngles = aerial.math.Lerp(speed, currentAngles, targetAngles)
 
-    self:SetCustomRecoilPosition(currentPosition)
-    self:SetCustomRecoilAngles(currentAngles)
+    self:SetRecoilFXPosition(currentPosition)
+    self:SetRecoilFXAngles(currentAngles)
 end
