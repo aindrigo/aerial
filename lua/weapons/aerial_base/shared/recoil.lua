@@ -14,7 +14,7 @@ function SWEP.Primary.Recoil:Function(t)
 --
 --     y = y + et * math.cos(t * 30) * 0.1
 
-    return util.SharedRandom("ARRX" .. t, -1, 1) * t, util.SharedRandom("ARRY" .. t, -1, 1) * t
+    return util.SharedRandom("ARRX" .. tostring(t), -1, 1) * t, util.SharedRandom("ARRY" .. tostring(t), -1, 1) * t
 end
 
 SWEP.Secondary.Recoil.Function = SWEP.Primary.Recoil.Function
@@ -105,8 +105,7 @@ function SWEP:ThinkRecoil(attackId, attackData)
 end
 
 function SWEP:AttackCalculateFinalShotPlacement(id, data, attackData, index)
-    local pos = attackData.Recoil
-    pos = pos + self:AttackCalculateSpread(id, data, attackData, index)
+    local pos = self:AttackCalculateSpread(id, data, attackData, index)
 
     return pos
 end

@@ -196,19 +196,6 @@ function SWEP:AttackBulletEffects(id, attackData)
         shootAnimation = data.LastShootAnimation
     end
 
-    if CLIENT and attacker == GetViewEntity() then
-        local forceX = data.Recoil.ForceX or 1
-        local forceZ = data.Recoil.ForceZ or 1
-
-        local eyeAng = attacker:EyeAngles()
-        eyeAng.p = eyeAng.p + math.abs(attackData.Recoil.z) * -0.3 * forceZ
-        eyeAng.y = eyeAng.y + attackData.Recoil.x * 0.3 * forceX
-
-        attacker:SetEyeAngles(eyeAng)
-        --- dirty stinky hack
-        self.m_aLastEyeAng = attacker:EyeAngles()
-
-    end
     local recoilEffects = data.Recoil.Effects or {}
     if (self:GetAiming() and not data.ShootAnimationAiming) or recoilEffects.Always then
         if recoilEffects.UseShootAnimation or recoilEffects.Disabled then
@@ -276,6 +263,21 @@ function SWEP:AttackBulletEffects(id, attackData)
 
     self:AttackEffectMuzzleFlash(id, attackData)
     self:AttackEffectRecoil(id, attackData)
+
+
+--     if CLIENT and attacker == GetViewEntity() then
+--         local forceX = data.Recoil.ForceX or 1
+--         local forceZ = data.Recoil.ForceZ or 1
+--
+--         local eyeAng = attacker:EyeAngles()
+--         eyeAng.p = eyeAng.p + math.abs(attackData.Recoil.z) * -0.3 * forceZ
+--         eyeAng.y = eyeAng.y + attackData.Recoil.x * 0.3 * forceX
+--
+--         attacker:SetEyeAngles(eyeAng)
+--         --- dirty stinky hack
+--         self.m_aLastEyeAng = attacker:EyeAngles()
+--
+--     end
 end
 
 function SWEP:AttackBulletCancel(id)
