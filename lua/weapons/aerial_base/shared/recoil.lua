@@ -32,7 +32,7 @@ function SWEP:AttackCalculateRecoil(id, data, attackData)
     local recoilData = data.Recoil or {}
     local x, y = recoilData.Function(self, self:GetShotFrac(data), data, attackData)
 
-    local recoil = Vector(y * recoilData.MultiplierY, 0, x * recoilData.MultiplierX)
+    local recoil = Vector(x * recoilData.MultiplierX, 0, y * recoilData.MultiplierY)
     return recoil
 end
 
