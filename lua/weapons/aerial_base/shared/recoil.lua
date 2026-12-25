@@ -116,11 +116,34 @@ function SWEP:AttackEffectRecoil(id, attackData)
     local data = self:GetAttackTable(id)
     local ply = self:GetOwner()
 
-    local ang = Angle(-data.Punch.AmountY, data.Punch.AmountX, 0)
+    local recoil = attackData.Recoil
+    local xMult = 1
+    local zMult = 1
+
+    if istable(recoil.Effects) then
+        xMult = recoil.Effects.ForceX or 1
+        zMult = recoil.Effects.ForceZ or 4
+    end
+
+    local ang = Angle(math.abs(recoil.z) * -zMult, recoil.x * xMult, 0)
 
     if data.Punch.Smooth then
         ply:SetViewPunchVelocity(ang)
     else
         ply:SetViewPunchAngles(ang)
+    end
+
+    if CLIENT and ply == GetViewEntity() then
+        local forceX = data.Recoil.ForceX or 1
+        local forceZ = data.Recoil.ForceZ or 1
+
+        local eyeAng = ply:EyeAngles()
+        eyeAng.p = eyeAng.p + math.abs(attackData.Recoil.z) * -0.3 * forceZ
+        eyeAng.y = eyeAng.y + attackData.Recoil.x * 0.3 * forceX
+
+        ply:SetEyeAngles(eyeAng)
+        --- dirty stinky hack
+        self.m_aLastEyeAng = ply:EyeAngles()
+
     end
 end
