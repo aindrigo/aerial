@@ -127,11 +127,7 @@ function SWEP:AttackEffectRecoil(id, attackData)
 
     local ang = Angle(math.abs(recoil.z) * -zMult, recoil.x * xMult, 0)
 
-    if data.Punch.Smooth then
-        ply:SetViewPunchVelocity(ang)
-    else
-        ply:SetViewPunchAngles(ang)
-    end
+    ply:SetViewPunchVelocity(ang)
 
     if CLIENT and ply == GetViewEntity() then
         local forceX = data.Recoil.ForceX or 1
