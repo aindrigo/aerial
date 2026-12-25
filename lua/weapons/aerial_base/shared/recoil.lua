@@ -5,7 +5,7 @@ local y = math.ease.OutQuint(t) * 3
 y = y + math.cos(t * 8) * mx * 0.5
 ]]
 
-function SWEP.Primary.Recoil:Function(t)
+function SWEP.Primary.Recoil:Function(t, data, attackData)
 --     local spd = math.ease.OutQuart(t) * 2
 --     local et = math.ease.OutQuad(t)
 --
@@ -13,8 +13,8 @@ function SWEP.Primary.Recoil:Function(t)
 --     local y = math.ease.OutQuint(math.Clamp(t - 0.1, 0, 1)) * 3
 --
 --     y = y + et * math.cos(t * 30) * 0.1
-
-    return util.SharedRandom("ARRX" .. tostring(t), -1, 1) * t, util.SharedRandom("ARRY" .. tostring(t), -1, 1) * t
+    local att = attackData.Attacker
+    return util.SharedRandom("ARRX" .. tostring(t) .. att:EntIndex(), -1, 1) * t, util.SharedRandom("ARRY" .. tostring(t) .. att:EntIndex(), -1, 1) * t
 end
 
 SWEP.Secondary.Recoil.Function = SWEP.Primary.Recoil.Function
@@ -30,7 +30,7 @@ function SWEP:AttackCalculateRecoil(id, data, attackData)
     end
 
     local recoilData = data.Recoil or {}
-    local x, y = recoilData:Function(self:GetShotFrac(data))
+    local x, y = recoilData.Function(self, self:GetShotFrac(data), data, attackData)
 
     local recoil = Vector(y * recoilData.MultiplierY, 0, x * recoilData.MultiplierX)
     return recoil

@@ -100,8 +100,16 @@ function SWEP:AttackBulletPerform(id, attackData)
     attackData.DamageType = attackData.DamageType or data.DamageType or DMG_BULLET
     attackData.Traces = {}
 
+    local shot = self:GetShot()
+    local recoil = data.Recoil
+    if shot <= 1 and recoil and recoil.Boost then
+        shot = math.floor(recoil.Boost * data.ClipSize)
+        self:SetShot(shot)
+    end
+
     attackData.Recoil = self:AttackCalculateRecoil(id, data, attackData)
-    self:SetShot(self:GetShot() + 1)
+
+    self:SetShot(shot + 1)
     self:SetLastShootTime(CurTime()) -- HACK
 
     ply:LagCompensation(true)
